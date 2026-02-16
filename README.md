@@ -1,15 +1,29 @@
 # FileNameFixer
 
-Dosya ve klasör isimlerini otomatik olarak düzenleyen araç.
+Dosya ve klasör isimlerini otomatik olarak düzenleyen araç koleksiyonu.
 
-## Özellikler
+## Araçlar
 
+### 1. File_Name_Fixer.py
+Temel dosya adı düzenleme aracı.
+
+**Özellikler:**
 ✓ Türkçe karakterleri İngilizce karakterlere dönüştürür  
 ✓ Boşlukları alt çizgi (_) ile değiştirir  
 ✓ Tüm alt klasörleri ve dosyaları recursive olarak işler  
 ✓ Hem dosya hem klasör isimlerini düzenler  
 ✓ İşlem öncesi onay alır  
-✓ Detaylı işlem raporu gösterir  
+✓ Detaylı işlem raporu gösterir
+
+### 2. Mac_Encoding_Fixer.py
+Mac'ten gelen ZIP dosyalarındaki bozuk karakterleri düzelten araç.
+
+**Özellikler:**
+✓ Mac OS X NFD encoding sorunlarını düzeltir  
+✓ "kad─▒n" gibi bozuk karakterleri "kadın" olarak düzeltir  
+✓ İsteğe bağlı olarak Türkçe karakterleri İngilizce'ye çevirir  
+✓ Combining karakterleri (╠g, ╠ê, vb.) temizler  
+✓ Komut satırı parametreleriyle otomatik çalışabilir  
 
 ## Dönüşüm Tablosu
 
@@ -28,23 +42,40 @@ Dosya ve klasör isimlerini otomatik olarak düzenleyen araç.
 
 ## Kullanım
 
-### Komut Satırından
+### File_Name_Fixer.py
 
+**Komut Satırından:**
 ```bash
-python dizin_converter.py "C:\dizin\yolu"
+python File_Name_Fixer.py "C:\dizin\yolu"
 ```
 
-### İnteraktif Mod
-
-Yol parametresi olmadan çalıştırırsanız, size dizin yolu sorulacaktır:
-
+**İnteraktif Mod:**
 ```bash
-python dizin_converter.py
+python File_Name_Fixer.py
+```
+
+### Mac_Encoding_Fixer.py
+
+**Sadece bozuk karakterleri düzelt (Türkçe koru):**
+```bash
+python Mac_Encoding_Fixer.py "C:\dizin\yolu" --turkce
+```
+
+**Düzelt ve İngilizce'ye çevir:**
+```bash
+python Mac_Encoding_Fixer.py "C:\dizin\yolu" --ingilizce
+```
+
+**İnteraktif Mod:**
+```bash
+python Mac_Encoding_Fixer.py
 ```
 
 ## Örnekler
 
-### Öncesi
+### File_Name_Fixer.py
+
+**Öncesi:**
 ```
 Öğrenci Dökümanları/
   Çalışma Notları.txt
@@ -52,7 +83,7 @@ python dizin_converter.py
     Sınav Soruları.pdf
 ```
 
-### Sonrası
+**Sonrası:**
 ```
 Ogrenci_Dokumanlari/
   Calisma_Notlari.txt
@@ -60,16 +91,41 @@ Ogrenci_Dokumanlari/
     Sinav_Sorulari.pdf
 ```
 
-## Gereksinimler
+### Mac_Encoding_Fixer.py
 
-- Python 3.6 veya üzeri
+**Öncesi (Mac ZIP'ten çıkan bozuk karakterler):**
+```
+kad─▒n/
+  c╠gocuk_u╠êru╠ênleri.txt
+  yes╠gil_s╠gapka.png
+```
+
+**Sonrası (--turkce ile):**
+```
+kadın/
+  çocuk_ürünleri.txt
+  yeşil_şapka.png
+```
+
+**Sonrası (--ingilizce ile):**
+```
+kadin/
+  cocuk_urunleri.txt
+  yesil_sapka.png
+```
 
 ## Güvenlik
 
-- Script işlem yapmadan önce onay alır
-- Aynı isimde dosya varsa üzerine yazmaz
+- Her iki script de işlem yapmadan önce onay alır (interaktif modda)
+- Aynı isimde dosya varsa üzerine yazmaz, atlar
 - Hata durumlarında detaylı mesaj gösterir
 - Orijinal dosyalara zarar vermez (sadece yeniden adlandırır)
+- Komut satırı parametreleriyle otomatik çalışabilir
+
+## Gereksinimler
+
+- Python 3.6 veya üzeri
+- Standart Python kütüphaneleri (ek kurulum gerektirmez)
 
 ## Lisans
 
