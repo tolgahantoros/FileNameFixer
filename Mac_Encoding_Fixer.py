@@ -44,7 +44,7 @@ def mac_karakter_duzelt(metin):
         sonuc = sonuc.replace(bozuk, duzgun)
     
     # Kalan combining karakterleri temizle
-    temizlenecek = ['╠ğ', '╠g', '╠å', '╠ê', '╠Ê', '╠G']
+    temizlenecek = ['╠ğ', '╠g', '╠å', '╠ê', '╠Ê', '╠G', '╠c', '╠C']
     for karakter in temizlenecek:
         sonuc = sonuc.replace(karakter, '')
     
